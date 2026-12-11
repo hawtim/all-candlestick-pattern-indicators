@@ -1,66 +1,19 @@
-# All Candlestick Pattern Indicators 所有技术形态指标
-This is an enhanced version of candlestick pattern indicators in `TradingView`. Compared with the built-in one, it is more powerful since it has:  
-✔️ optimized codes to run faster  
-✔️ lots of filter options to see only your favorite indicators  
-✔️ customization of label shapes and colors  
-⭕ Chinese translation (WIP)  
+# TradingView K线形态识别
 
+将 [指标脚本](all-patterns.pine) 加载到 TradingView，可在图表上识别 44 种 K 线形态。脚本使用 Pine Script v6。标签显示中文名称，悬停可查看中文判定说明。指标设置和提醒条件也使用中文。
 
-这个是加强版的技术形态指标，跟`TradingView`自带的指标相比，这个有更强大的功能：  
-✔️ 优化后的代码，所以运行更快  
-✔️ 更多的过滤选项，只显示你最喜欢的指标们  
-✔️ 可以自由选择指标的颜色和形状  
-⭕ 中文名称！！（WIP）  
+## 添加到图表
 
-## 🚀 Preview
-### Overview
-![all](img/all.png)
+1. 打开 TradingView 图表和 Pine 编辑器。
+2. 将 `all-patterns.pine` 的完整内容粘贴到新指标脚本中，保存并添加到图表。
+3. 在指标设置中勾选需要的形态，选择显示方向，以及标签的颜色、样式和文字颜色。
+4. 如需提醒，在 TradingView 的提醒条件中选择具体形态。图表上的显示筛选只控制标签。选择收盘时提醒可避免在 K 线尚未收盘时触发。
 
-### Customization
-![custom](img/custom.png)
+## 判定口径
 
-### Detailed Explanation
-![text](img/text.png)
-### So Many Options
-![options](img/options.png)
+- 趋势默认按收盘价与 50 周期简单均线比较。双均线模式要求 50 周期均线与 200 周期均线也按同方向排列。需判断趋势的形态使用首根之前一根的趋势，关闭趋势判断后仅匹配 K 线结构，锤子线与上吊线等共用结构的形态可能同时出现。
+- 长短实体按 14 周期实体长度的指数移动平均划分。十字实体最多占高低价差的百分之五。阳线陀螺、阴线陀螺和普通十字线归为中性。
+- 普通早晨之星、黄昏之星与各自的十字变体分别识别。弃婴要求十字线的整个高低价区间与两侧跳空，且第三根收盘至少收复或回吐首根实体的三成。肩带形缺口要求第三根收在前两根的实体缺口内。
+- 图表周期决定每根 K 线的时间跨度。形态提示描述价格结构及其可能含义。
 
-## 🚀 Usage
-### import
-1) open tradingview
-2) click `Pine Editor` on the buttom left
-3) copy & paste `patterns.pine` to the Pine editor
-4) click `Add to Chart` from the Pine editor
-
-### change options
-1) hover on the indicator name from the chart window  
-2) click on the gear icon 
-
-## 🚀 Available Options
-### toggle individual indicators
-  - show all (default)
-  - show any subset of indicators
-
-### filter indicators:
-  - show all (default)
-  - bullish only
-  - bearish only
-  - neutral only
-  - except neutral
-### toggle indicators based on candle numbers (WIP)
-  - show all (default)  
-  - 1 candle
-  - 2 candles
-  - 3+ candles
-### color for { bullish, bearish, neutral } label and text:
-  - { green, red, gray } and white (default)
-  - any color you like
-### shape for { bullish, bearish, neutral } label:
-  - { label_up, label_up, label_down } (default)
-  - [any shape](https://www.tradingview.com/pine-script-docs/en/v4/essential/Drawings.html?highlight=style_label_down#label-styles) supported by tradingview
-
-### language: (WIP)
-  - both (default)
-  - English only
-  - Chinese only
-## 🚀 Bugs? Questions? Contributions?
-Feel free to [open an issue](https://github.com/shunjizhan/react-folder-tree/issues), or create a pull request!
+规则参考 [TradingView 形态清单](https://cn.tradingview.com/support/solutions/43000752737/) 和 [TA-Lib 形态定义](https://ta-lib.org/functions/)。
